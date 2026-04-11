@@ -3,6 +3,6 @@ require("tsp.core.options")
 require("tsp.core.keymaps")
 require("tsp.core.autocmds")
 require("tsp.core.diagnostics")
-require("tsp.core.lazy")
+require("tsp.core.plugins").setup()
 
 pcall(require, "tsp.local")

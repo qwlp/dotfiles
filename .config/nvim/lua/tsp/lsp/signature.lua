@@ -25,7 +25,7 @@ M.opts = {
     always_trigger = false,
     close_timeout = nil,
     auto_close_after = nil,
-    toggle_key = "<C-k>",
+    toggle_key = "<C-h>",
     toggle_key_flip_floatwin_setting = false,
     timer_interval = 80,
 }

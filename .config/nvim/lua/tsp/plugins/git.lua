@@ -1,18 +1,7 @@
-return {
-    {
-        "kdheepak/lazygit.nvim",
-        cmd = {
-            "LazyGit",
-            "LazyGitConfig",
-            "LazyGitCurrentFile",
-            "LazyGitFilter",
-            "LazyGitFilterCurrentFile",
-        },
-        dependencies = {
-            "nvim-lua/plenary.nvim",
-        },
-        keys = {
-            { "<leader>lg", "<cmd>LazyGit<cr>", desc = "Open LazyGit" },
-        },
-    },
-}
+local M = {}
+
+function M.setup()
+    vim.keymap.set("n", "<leader>lg", "<cmd>LazyGit<cr>", { desc = "Open LazyGit" })
+end
+
+return M
