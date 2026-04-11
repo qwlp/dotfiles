@@ -1,0 +1,4 @@
+layout tall
+cd ~/.config/kitty/
+
+launch --title "Kitty Config" /usr/bin/nvim kitty.conf
