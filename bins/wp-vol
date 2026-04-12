@@ -1,0 +1,21 @@
+#!/bin/sh
+
+# Get the raw output from wpctl
+raw_output=$(wpctl get-volume @DEFAULT_AUDIO_SINK@)
+
+# Extract the volume number
+volume_val=$(echo "$raw_output" | awk '{print $2}')
+
+# Convert to percentage
+volume=$(echo "( $volume_val * 100 ) / 1" | bc)
+
+# Check if the output contains "[MUTED]"
+if echo "$raw_output" | grep -q "\[MUTED\]"; then
+    notify-send -t 1000 -a 'wp-vol' \
+      -h string:x-canonical-private-synchronous:volume \
+      -h int:value:"$volume" "Volume: Muted (${volume}%)"
+else
+    notify-send -t 1000 -a 'wp-vol' \
+      -h string:x-canonical-private-synchronous:volume \
+      -h int:value:"$volume" "Volume: ${volume}%"
+fi
