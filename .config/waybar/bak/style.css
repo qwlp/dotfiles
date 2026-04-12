@@ -1,0 +1,77 @@
+@define-color bg    #000000;
+@define-color fg    #E4E4E4;
+@define-color blk   #181818;
+@define-color red   #F43841;
+@define-color grn   #73D936;
+@define-color ylw   #FFDD33;
+@define-color blu   #96A6C8;
+@define-color mag   #9E95C7;
+@define-color cyn   #95A99F;
+@define-color brblk #282828;
+@define-color wht   #F5F5F5;
+* {
+    font-family: "Ioskeley Mono", monospace;
+    font-size: 11px;
+}
+
+window#waybar {
+    background-color: @bg;
+    color: @fg;
+}
+#workspaces button {
+    padding: 0 2px;
+    color: @blu;
+    background: transparent;
+    border-bottom: 2px solid @bg;
+}
+#workspaces button.active {
+    color: @blu;
+    border-bottom: 2px solid @mag;
+}
+#workspaces button.empty {
+    color: @wht;
+}
+#workspaces button.empty.active {
+    color: @cyn;
+    border-bottom: 2px solid @mag;
+}
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#disk,
+#network,
+#tray {
+    padding: 0 8px;
+    color: #ffffff;
+}
+#clock {
+    color: @cyn;
+    border-bottom: 2px solid @cyn;
+}
+
+#battery {
+    color: @mag;
+    border-bottom: 2px solid @mag;
+}
+
+#disk {
+    color: @ylw;
+    border-bottom: 2px solid @ylw;
+}
+
+#memory {
+    color: @mag;
+    border-bottom: 2px solid @mag;
+}
+
+#cpu {
+    color: @grn;
+    border-bottom: 2px solid @grn;
+}
+
+#network {
+    color: @blu;
+    border-bottom: 2px solid @blu;
+}
