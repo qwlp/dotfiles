@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WALL_DIR="${WALL_DIR:-$HOME/walls}"
+
+shopt -s nullglob
+mapfile -t files < <(
+  find "$WALL_DIR" -type f \
+    \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' -o -iname '*.bmp' \) \
+    | sort
+)
+
+if (( ${#files[@]} == 0 )); then
+  rofi -e "No images found in:\n$WALL_DIR"
+  exit 1
+fi
+
+names=()
+for f in "${files[@]}"; do
+  names+=( "$(basename "$f")" )
+done
+
+choice="$(
+  printf '%s\n' "${names[@]}" | rofi -dmenu -i -p "Wallpaper"
+)" || exit 0
+
+idx=-1
+for i in "${!names[@]}"; do
+  if [[ "${names[$i]}" == "$choice" ]]; then
+    idx="$i"
+    break
+  fi
+done
+
+(( idx >= 0 )) || exit 0
+
+wp="${files[$idx]}"
+
+# Apply to all outputs
+awww img "$wp"

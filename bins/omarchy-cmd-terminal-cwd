@@ -1,0 +1,67 @@
+#!/bin/bash
+
+# Function to get CWD from Hyprland
+get_cwd_hyprland() {
+    if ! command -v hyprctl &>/dev/null; then return 1; fi
+    
+    # Get the PID of the active window
+    terminal_pid=$(hyprctl activewindow -j | jq -r '.pid' 2>/dev/null)
+    [[ -z "$terminal_pid" || "$terminal_pid" == "null" ]] && return 1
+    
+    get_shell_cwd "$terminal_pid"
+}
+
+# Function to get CWD from Niri
+get_cwd_niri() {
+    if ! command -v niri &>/dev/null; then return 1; fi
+    
+    # Get the PID of the focused window
+    terminal_pid=$(niri msg -j windows | jq -r '.[] | select(.is_focused == true) | .pid' 2>/dev/null)
+    [[ -z "$terminal_pid" || "$terminal_pid" == "null" ]] && return 1
+    
+    get_shell_cwd "$terminal_pid"
+}
+
+# Helper to find the child shell's CWD from a terminal PID
+get_shell_cwd() {
+    local term_pid=$1
+    # Find the youngest child process (usually the shell)
+    local shell_pid=$(pgrep -P "$term_pid" | tail -n1)
+    
+    if [[ -n "$shell_pid" ]]; then
+        local cwd=$(readlink -f "/proc/$shell_pid/cwd" 2>/dev/null)
+        local shell_path=$(readlink -f "/proc/$shell_pid/exe" 2>/dev/null)
+        
+        # Verify it's a valid shell and directory
+        if grep -qs "$shell_path" /etc/shells && [[ -d "$cwd" ]]; then
+            echo "$cwd"
+            return 0
+        fi
+    fi
+    return 1
+}
+
+# Function to get CWD from tmux
+get_cwd_tmux() {
+    if [[ -n "$TMUX" ]]; then
+        tmux_cwd=$(tmux display-message -p '#{pane_current_path}')
+        if [[ -d "$tmux_cwd" ]]; then
+            echo "$tmux_cwd"
+            return 0
+        fi
+    fi
+    return 1
+}
+
+# Main logic
+if get_cwd_tmux; then
+    exit 0
+elif [[ "$XDG_CURRENT_DESKTOP" == "niri" ]] && get_cwd_niri; then
+    exit 0
+elif get_cwd_hyprland; then
+    exit 0
+else
+    # Fallback to HOME
+    echo "$HOME"
+    exit 0
+fi

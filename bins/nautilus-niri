@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+
+# 1. Get the current directory from the omarchy script
+# We use command substitution $() instead of curly braces ${}
+TARGET_DIR=$(omarchy-cmd-terminal-cwd)
+
+# 2. Check if the directory exists, otherwise default to Home
+if [ -d "$TARGET_DIR" ]; then
+    nautilus "$TARGET_DIR"
+else
+    nautilus "$HOME"
+fi
+
